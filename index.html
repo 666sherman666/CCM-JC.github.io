@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Early Childhood Education</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Early Childhood Education</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="parents.html">Parents' Corner</a></li>
+                <li><a href="events.html">ECE Events in Malaysia</a></li>
+                <li><a href="technology.html">Teaching & Technology</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>About Our Website</h2>
+            <p>Welcome! This website provides resources and activities for children, parents, and educators in early childhood education.</p>
+            
+            <div class="responsive-image-container">
+                <img src="file/1.jpg" alt="Child Learning" class="responsive-image">
+            </div>
+
+            <h3>Explore Our Resources</h3>
+            <ul>
+                <li><i class="fas fa-paint-brush"></i> Fun Art & Craft Activities</li>
+                <li><i class="fas fa-book-open"></i> Storytelling Sessions</li>
+                <li><i class="fas fa-music"></i> Music and Movement</li>
+                <li><i class="fas fa-child"></i> Outdoor Exploration</li>
+            </ul>
+
+            <h3>Quick Quiz!</h3>
+            <form id="home-quiz">
+                <p>1. Which activity helps children develop creativity?</p>
+                <label><input type="radio" name="q1" value="a"> Art & Craft</label><br>
+                <label><input type="radio" name="q1" value="b"> Watching TV</label><br>
+
+                <p>2. Which activity encourages physical development?</p>
+                <label><input type="radio" name="q2" value="a"> Outdoor Play</label><br>
+                <label><input type="radio" name="q2" value="b"> Reading a Book</label><br>
+
+                <button type="button" onclick="checkHomeQuiz()">Submit</button>
+            </form>
+            <div id="home-quiz-result"></div>
+        </section>
+    </main>
+
+    <script>
+        function checkHomeQuiz() {
+            const answers = { q1: 'a', q2: 'a' };
+            let score = 0;
+            const form = document.getElementById('home-quiz');
+            for (let q in answers) {
+                if(form[q].value === answers[q]) score++;
+            }
+            document.getElementById('home-quiz-result').innerText = `You scored ${score} out of ${Object.keys(answers).length}`;
+        }
+    </script>
+
+    <footer>
+        <p>Contact: <a href="mailto:chanchunmeng@utar.edu.my">chanchunmeng@utar.edu.my</a></p>
+        <p>&copy; 2025 Early Childhood Education. All rights reserved.</p>
+        <p>Last updated: September 11, 2025</p>
+    </footer>
+</body>
+</html>

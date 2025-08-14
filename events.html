@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECE Events - Early Childhood Education</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Font Awesome -->
+</head>
+<body>
+    <header>
+        <h1>ECE Events in Malaysia</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="parents.html">Parents' Corner</a></li>
+                <li><a href="events.html">ECE Events in Malaysia</a></li>
+                <li><a href="technology.html">Teaching & Technology</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="events">
+            <h2>Upcoming Workshops and Conferences</h2>
+            
+            <div class="responsive-image-container">
+                <img src="file/3.jpg" alt="ECE Events in Malaysia" class="responsive-image">
+            </div>
+            
+            <ul>
+                <li><i class="fas fa-chalkboard-teacher"></i> Workshop on Child Development - Date: 15th Sept 2025</li>
+                <li><i class="fas fa-child"></i> Playdate Event - Date: 20th Sept 2025</li>
+                <li><i class="fas fa-calendar-alt"></i> Annual ECE Conference - Date: 25th Sept 2025</li>
+            </ul>
+
+            <h3>RSVP for Events</h3>
+            <form id="rsvp-form">
+                <label>
+                    Name: <input type="text" name="name" required>
+                </label><br><br>
+                <label>
+                    Email: <input type="email" name="email" required>
+                </label><br><br>
+                <label>
+                    Event: 
+                    <select name="event">
+                        <option value="workshop">Workshop on Child Development</option>
+                        <option value="playdate">Playdate Event</option>
+                        <option value="conference">Annual ECE Conference</option>
+                    </select>
+                </label><br><br>
+                <button type="button" onclick="submitRSVP()">Submit RSVP</button>
+            </form>
+            <div id="rsvp-result"></div>
+        </section>
+    </main>
+
+    <script>
+        function submitRSVP() {
+            const form = document.getElementById('rsvp-form');
+            const name = form.name.value;
+            const email = form.email.value;
+            const event = form.event.value;
+            if(name && email && event){
+                document.getElementById('rsvp-result').innerText = `Thank you, ${name}! You have successfully RSVPed for the ${event.replace(/^\w/, c => c.toUpperCase())}.`;
+                form.reset();
+            } else {
+                alert("Please fill in all fields.");
+            }
+        }
+    </script>
+
+    <footer>
+        <p>Contact: <a href="mailto:chanchunmeng@utar.edu.my">chanchunmeng@utar.edu.my</a></p>
+        <p>&copy; 2025 Early Childhood Education. All rights reserved.</p>
+        <p>Last updated: September 11, 2025</p>
+    </footer>
+</body>
+</html>

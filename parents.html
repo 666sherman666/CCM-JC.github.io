@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parents' Corner - Early Childhood Education</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Parents' Corner</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="parents.html">Parents' Corner</a></li>
+                <li><a href="events.html">ECE Events in Malaysia</a></li>
+                <li><a href="technology.html">Teaching & Technology</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="parents">
+            <h2>Parenting Tips and Guidance</h2>
+            <p>Here are some tips for effective parenting:</p>
+
+            <div class="responsive-image-container">
+                <img src="file/4.png" alt="Parent and Child Learning Together" class="responsive-image">
+            </div>
+
+            <ul>
+                <li><i class="fas fa-comments"></i> Encourage open communication.</li>
+                <li><i class="fas fa-clock"></i> Set a routine for your child.</li>
+                <li><i class="fas fa-hand-holding-heart"></i> Engage in play and learning activities together.</li>
+                <li><i class="fas fa-smile"></i> Be patient and understanding.</li>
+            </ul>
+
+            <h3>Quick Parenting Quiz!</h3>
+            <form id="parents-quiz">
+                <p>1. What is the best way to help children develop communication skills?</p>
+                <label><input type="radio" name="q1" value="a"> Talk and listen actively</label><br>
+                <label><input type="radio" name="q1" value="b"> Ignore their questions</label><br>
+
+                <p>2. How often should parents engage in play with children?</p>
+                <label><input type="radio" name="q2" value="a"> Regularly, as part of daily routine</label><br>
+                <label><input type="radio" name="q2" value="b"> Only on weekends</label><br>
+
+                <button type="button" onclick="checkParentsQuiz()">Submit</button>
+            </form>
+            <div id="parents-quiz-result"></div>
+        </section>
+    </main>
+
+    <script>
+        function checkParentsQuiz() {
+            const answers = { q1: 'a', q2: 'a' };
+            let score = 0;
+            const form = document.getElementById('parents-quiz');
+            for (let q in answers) {
+                if(form[q].value === answers[q]) score++;
+            }
+            document.getElementById('parents-quiz-result').innerText = `You scored ${score} out of ${Object.keys(answers).length}`;
+        }
+    </script>
+
+    <footer>
+        <p>Contact: <a href="mailto:chanchunmeng@utar.edu.my">chanchunmeng@utar.edu.my</a></p>
+        <p>&copy; 2025 Early Childhood Education. All rights reserved.</p>
+        <p>Last updated: September 11, 2025</p>
+    </footer>
+</body>
+</html>

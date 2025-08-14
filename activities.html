@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities - Early Childhood Education</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Font Awesome CDN -->
+</head>
+<body>
+    <header>
+        <h1>Learning Activities for Children</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="parents.html">Parents' Corner</a></li>
+                <li><a href="events.html">ECE Events in Malaysia</a></li>
+                <li><a href="technology.html">Teaching & Technology</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="activities">
+            <h2>Inclusive Learning Activities</h2>
+            <div class="responsive-image-container">
+                <img src="file/2.jpg" alt="Children engaging in activities" class="responsive-image">
+            </div>
+            <ul>
+                <li><i class="fas fa-paint-brush"></i> Art and Craft Projects</li>
+                <li><i class="fas fa-book-open"></i> Storytelling Sessions</li>
+                <li><i class="fas fa-tree"></i> Outdoor Play and Exploration</li>
+                <li><i class="fas fa-music"></i> Music and Movement Activities</li>
+            </ul>
+
+            <h3>Fun Quiz!</h3>
+            <form id="quiz-form">
+                <p>1. What is the best way to encourage children to learn?</p>
+                <label>
+                    <input type="radio" name="question1" value="a"> A. By making it fun
+                </label><br>
+                <label>
+                    <input type="radio" name="question1" value="b"> B. By giving them homework
+                </label><br>
+                <label>
+                    <input type="radio" name="question1" value="c"> C. By ignoring them
+                </label><br>
+
+                <p>2. Which activity is best for developing creativity?</p>
+                <label>
+                    <input type="radio" name="question2" value="a"> A. Watching TV
+                </label><br>
+                <label>
+                    <input type="radio" name="question2" value="b"> B. Drawing and painting
+                </label><br>
+                <label>
+                    <input type="radio" name="question2" value="c"> C. Playing video games
+                </label><br>
+
+                <button type="button" onclick="checkAnswers()">Submit</button>
+            </form>
+            <div id="quiz-result"></div>
+        </section>
+
+        <h3>Downloadable Activities</h3>
+        <ul>
+            <li><a href="file/activity-sheet.pdf" download><i class="fas fa-file-download"></i> Download Art Activity Sheet</a></li>
+            <li><a href="file/storytelling-guide.pdf" download><i class="fas fa-file-download"></i> Download Storytelling Guide</a></li>
+        </ul>
+    </main>
+
+    <script>
+    function checkAnswers() {
+        const answers = {
+            question1: 'a',
+            question2: 'b'
+        };
+        let score = 0;
+        const form = document.getElementById('quiz-form');
+        for (let question in answers) {
+            const userAnswer = form[question].value;
+            if (userAnswer === answers[question]) {
+                score++;
+            }
+        }
+        document.getElementById('quiz-result').innerText = `You scored ${score} out of ${Object.keys(answers).length}`;
+    }
+    </script>
+
+    <footer>
+        <p>Contact: <a href="mailto:chanchunmeng@utar.edu.my">chanchunmeng@utar.edu.my</a></p>
+        <p>&copy; 2025 Early Childhood Education. All rights reserved.</p>
+        <p>Last updated: September 11, 2025</p>
+    </footer>
+</body>
+</html>

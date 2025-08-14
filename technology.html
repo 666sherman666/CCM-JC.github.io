@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching & Technology - Early Childhood Education</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Teaching & Technology</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="activities.html">Activities</a></li>
+                <li><a href="parents.html">Parents' Corner</a></li>
+                <li><a href="events.html">ECE Events in Malaysia</a></li>
+                <li><a href="technology.html">Teaching & Technology</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="technology">
+            <h2>Current Technology Tools for Teaching</h2>
+
+            <div class="responsive-image-container">
+                <img src="file/5.jpg" alt="Technology in Teaching" class="responsive-image">
+            </div>
+
+            <ul>
+                <li><i class="fas fa-chalkboard"></i> Interactive Whiteboards</li>
+                <li><i class="fas fa-tablet-alt"></i> Educational Apps for Children</li>
+                <li><i class="fas fa-laptop"></i> Online Learning Platforms</li>
+                <li><i class="fas fa-book"></i> Digital Storytelling Tools</li>
+            </ul>
+
+            <h3>Quick Quiz!</h3>
+            <form id="tech-quiz">
+                <p>1. Which tool is best for collaborative classroom learning?</p>
+                <label><input type="radio" name="q1" value="a"> Interactive Whiteboards</label><br>
+                <label><input type="radio" name="q1" value="b"> Online Storybooks</label><br>
+
+                <p>2. Which tool helps children create digital stories?</p>
+                <label><input type="radio" name="q2" value="a"> Digital Storytelling Tools</label><br>
+                <label><input type="radio" name="q2" value="b"> Chalkboard</label><br>
+
+                <button type="button" onclick="checkTechQuiz()">Submit</button>
+            </form>
+            <div id="tech-quiz-result"></div>
+        </section>
+    </main>
+
+    <script>
+        function checkTechQuiz() {
+            const answers = { q1: 'a', q2: 'a' };
+            let score = 0;
+            const form = document.getElementById('tech-quiz');
+            for (let q in answers) {
+                if(form[q].value === answers[q]) score++;
+            }
+            document.getElementById('tech-quiz-result').innerText = `You scored ${score} out of ${Object.keys(answers).length}`;
+        }
+    </script>
+
+    <footer>
+        <p>Contact: <a href="mailto:chanchunmeng@utar.edu.my">chanchunmeng@utar.edu.my</a></p>
+        <p>&copy; 2025 Early Childhood Education. All rights reserved.</p>
+        <p>Last updated: September 11, 2025</p>
+    </footer>
+</body>
+</html>
